@@ -42,11 +42,6 @@
         "$path": "src/StarterPlayer/StarterCharacterScripts"
       }
     },
-    "Workspace": {
-      "$className": "Workspace",
-      "$path": "src/Workspace",
-      "$ignoreUnknownInstances": true
-    },
     "Lighting": {
       "$className": "Lighting",
       "$path": "src/Lighting"
