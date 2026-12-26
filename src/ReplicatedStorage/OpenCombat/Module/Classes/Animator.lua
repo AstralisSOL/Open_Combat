@@ -19,7 +19,7 @@ local Solvers = {
 	["KeyframeSequenc"] = nil,
 }
 
-function Class:new(caller)
+function Class:new(Solver, caller)
 	local self = setmetatable({}, self)
 	
 	
