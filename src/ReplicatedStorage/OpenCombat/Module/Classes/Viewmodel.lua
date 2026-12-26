@@ -52,7 +52,7 @@ function Class:new()
 	self.Humanoid = nil
 
 	self.VM_CF_Passes = {
-		{
+		["Test"] = 		{
 			Value = CFrame.new(0,0,0),
 			Priority = 1,
 		},

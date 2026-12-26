@@ -15,6 +15,8 @@ local Classes = Module.Classes
 local Libs = Module.Libs
 local Cache = OC.ClientCache
 
+local CAnim = require(script.Parent.Animator)
+
 function Class:new(Tool, caller)
 	local self = setmetatable({}, self)
 	
@@ -44,12 +46,21 @@ function Class:new(Tool, caller)
 		-- code
 		print("hello world!")
 	end
+
+	self.Tool = Tool
+	self.Animator = CAnim:new("Animation", self)
+	local directSolver = self.Animator.solve
+	
+	directSolver.AddAnimation(Tool.Animations.Idle)
+	directSolver:Play("Idle", {})
+	
 	
 	self.Stop = function()
 		print("job "..script.Name.. " stop")
 		self.Viewmodel.Stop()
 		self.Motor:Destroy()
 		self.WepModelParse:Destroy()
+		self.Animator.Clear()
 	end
 
 	print(Tool, caller)
