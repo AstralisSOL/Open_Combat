@@ -7,7 +7,7 @@ local COPYRIGHT_TEXT = [[
 
 	MIT License
 
-Copyright (c) 2026 goztb@astralis
+Copyright (c) 2026 goztb
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
