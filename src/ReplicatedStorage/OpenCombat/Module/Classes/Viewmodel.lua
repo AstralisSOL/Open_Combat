@@ -58,11 +58,46 @@ function Class:new()
 		},
 	}
 
+	self.passFrameFunctionsPreCF = {
+		-- ["Test"] = function(deltaTime)
+			
+		-- end
+	} --[[
+		Add your functions to PreRender without actually touching its "block",
+		And as its apart of Viewmodel object, u can do that from any script by doing 
+		ViewmodelClassObject.passFrameFunctionsPreCF[Index] = function(deltaTime) end
+	]]
+
+	self.passFrameFunctionsPostCF = {
+		-- ["Test"] = function(deltaTime)
+			
+		-- end
+	}--[[
+		Add your functions to PreRender without actually touching its "block",
+		And as its apart of Viewmodel object, u can do that from any script by doing 
+		ViewmodelClassObject.passFrameFunctionsPostCF[Index] = function(deltaTime) end
+	]]
+
+	
 	local ChoosenVM = Cache:FindFirstChild(VM_model.Name) or VM_model:Clone() -- you can add Team logic here
 	ChoosenVM.Parent = workspace.Camera
 
+	for i,v in ChoosenVM:GetChildren() do
+		if v:IsA("BasePart") then
+			v.CanCollide = false
+		end
+	end
+
 	local Run = RunService.PreRender:Connect(function(deltaTimeRender)
+		for i,v in self.passFrameFunctionsPreCF do
+			v(deltaTimeRender)
+		end
+		
 		ChoosenVM.PrimaryPart.CFrame = workspace.Camera.CFrame * combineSortedCFrames(self.VM_CF_Passes)
+
+		for i,v in self.passFrameFunctionsPostCF do
+			v(deltaTimeRender)
+		end
 	end)
 	
 	self.Execute = function()

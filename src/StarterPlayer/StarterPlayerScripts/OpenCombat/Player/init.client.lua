@@ -17,7 +17,7 @@ local function onCharacterAdded(character: Model)
 	local module = CharacterModule:new(character, humanoid)
 
 	module.Execute()
-
+    
     humanoid.HealthChanged:Connect(function(health)
         if health <= 0 then
             module.Stop()

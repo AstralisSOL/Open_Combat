@@ -53,6 +53,17 @@ function Class:new(Tool, caller)
 	
 	directSolver.AddAnimation(Tool.Animations.Idle)
 	directSolver:Play("Idle", {})
+
+	self.Viewmodel.passFrameFunctionsPostCF["Custom1"] = function(DT)
+		-- print("hello from rifle class")
+	end
+
+	--[[
+		Make sure to remove VM custom functions in self.Stop !!!
+		Not responsible for memory leaks u make urself!!!!!
+
+		-- self.Viewmodel.passFrameFunctionsPostCF["Custom1"] = nil  IS ENOUGH
+	]]
 	
 	
 	self.Stop = function()
@@ -61,6 +72,9 @@ function Class:new(Tool, caller)
 		self.Motor:Destroy()
 		self.WepModelParse:Destroy()
 		self.Animator.Clear()
+
+		-- MAKE SURE TO DO THIS TO EVERY passFrame Functions !!!
+		self.Viewmodel.passFrameFunctionsPostCF["Custom1"] = nil
 	end
 
 	print(Tool, caller)
