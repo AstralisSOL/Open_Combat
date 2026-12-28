@@ -18,7 +18,7 @@ local Classes = Module.Classes
 local Libs = Module.Libs
 local Cache = OC.ClientCache
 
-local VM_model = OC.Assets.Viewmodel.VM_R6
+local VM_model = OC.Assets.Viewmodel.ViewmodelSPH
 
 local function combineSortedCFrames(passes)
     -- Copy to avoid mutating the original table
@@ -52,10 +52,7 @@ function Class:new()
 	self.Humanoid = nil
 
 	self.VM_CF_Passes = {
-		["Test"] = 		{
-			Value = CFrame.new(0,0,0),
-			Priority = 1,
-		},
+		
 	}
 
 	self.passFrameFunctionsPreCF = {
@@ -94,7 +91,7 @@ function Class:new()
 		end
 		
 		ChoosenVM.PrimaryPart.CFrame = workspace.Camera.CFrame * combineSortedCFrames(self.VM_CF_Passes)
-
+		print(combineSortedCFrames(self.VM_CF_Passes))
 		for i,v in self.passFrameFunctionsPostCF do
 			v(deltaTimeRender)
 		end

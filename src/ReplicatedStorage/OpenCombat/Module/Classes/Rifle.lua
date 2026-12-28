@@ -22,6 +22,8 @@ function Class:new(Tool, caller)
 	
 	self.Type = script.Name
 
+	local CFG = require(Tool:FindFirstChild("OC_Cfg"))
+
 	self.Viewmodel = CViewmodel:new()
 	
 	self.WepModelParse = OC.Assets.Tools:FindFirstChild(Tool.Name)
@@ -31,7 +33,7 @@ function Class:new(Tool, caller)
 		
 		local Motor = Instance.new("Motor6D")
 		Motor.Parent = self.Viewmodel.VM.PrimaryPart
-		Motor.Name = "Wep"
+		Motor.Name = "Weapon"
 		Motor.Part0 = self.Viewmodel.VM.PrimaryPart
 		Motor.Part1 = self.WepModelParse.PrimaryPart
 		--Motor.C0 = CFrame.new(0,0,0) * CFrame.Angles(0, math.rad(90), math.rad(90))
@@ -51,12 +53,18 @@ function Class:new(Tool, caller)
 	self.Animator = CAnim:new("Animation", self)
 	local directSolver = self.Animator.solve
 	
-	directSolver.AddAnimation(Tool.Animations.Idle)
+	directSolver.AddAnimation(Tool.Animations:GetChildren())
 	directSolver:Play("Idle", {})
 
 	self.Viewmodel.passFrameFunctionsPostCF["Custom1"] = function(DT)
 		-- print("hello from rifle class")
 	end
+
+	self.Viewmodel.VM_CF_Passes["OffsetVMcfg"] = {
+		Value = CFG.Client.VMOffset,
+		Priority = 1,
+	}
+	print(self.Viewmodel.VM_CF_Passes.Value)
 
 	--[[
 		Make sure to remove VM custom functions in self.Stop !!!
